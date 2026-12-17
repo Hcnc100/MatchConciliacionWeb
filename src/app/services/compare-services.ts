@@ -1,3 +1,4 @@
+import { environment } from '../environment';
 import { Injectable } from '@angular/core';
 
 export interface ConciliationProgress {
@@ -14,7 +15,7 @@ export interface ConciliationProgress {
 @Injectable({ providedIn: 'root' })
 export class CompareServices {
   private readonly baseUrl =
-    'https://api.conciliacion.ricardopajarocoatl.com';
+    environment.apiUrl;
 
   async compareData(
     bancoFile: File,
@@ -105,3 +106,4 @@ export class CompareServices {
     return `El servidor respondió con el código ${response.status}.`;
   }
 }
+

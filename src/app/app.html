@@ -1,2 +1,5 @@
-
-<app-compare-component></app-compare-component>
+<nav aria-label="Tipo de conciliación" style="display:flex;justify-content:center;gap:1rem;padding:1rem">
+  <button type="button" (click)="pantalla = 'banco'" [attr.aria-pressed]="pantalla === 'banco'">Banco y ventas</button>
+  <button type="button" (click)="pantalla = 'nomina'" [attr.aria-pressed]="pantalla === 'nomina'">Nómina</button>
+</nav>
+@if (pantalla === 'banco') { <app-compare-component /> } @else { <app-nomina /> }

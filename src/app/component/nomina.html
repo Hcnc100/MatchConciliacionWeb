@@ -1,0 +1,17 @@
+<section class="nomina">
+  <h1>Conciliación de nómina</h1>
+  <p>Selecciona un PDF con texto y un archivo Excel .xlsx. El PDF debe tener 25 columnas y tres líneas por trabajador.</p>
+  <form (ngSubmit)="enviar()">
+    <label>PDF de nómina <input type="file" accept=".pdf,application/pdf" (change)="seleccionar($event, 'pdf')" required></label>
+    <label>Excel de nómina <input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" (change)="seleccionar($event, 'excel')" required></label>
+    <label>Hoja del Excel <select name="hojaTipo" [(ngModel)]="hojaTipo"><option value="primera">Primera hoja</option><option value="numero">Número de hoja</option><option value="nombre">Nombre de hoja</option></select></label>
+    @if (hojaTipo !== 'primera') { <label>{{ hojaTipo === 'numero' ? 'Número de hoja (desde 1)' : 'Nombre exacto de la hoja' }} <input name="hoja" [(ngModel)]="hoja" [type]="hojaTipo === 'numero' ? 'number' : 'text'" required></label> }
+    <h2>Columnas para comparar</h2>
+    <div class="columnas"><strong>Dato</strong><strong>Excel</strong><strong>PDF</strong>
+      @for (campo of campos; track campo.key) { <span>{{ campo.label }}</span><input [attr.aria-label]="campo.label + ' Excel'" [name]="'excel_' + campo.key" [(ngModel)]="excelColumnas[campo.key]" required><input [attr.aria-label]="campo.label + ' PDF'" [name]="'pdf_' + campo.key" [(ngModel)]="pdfColumnas[campo.key]" required> }
+    </div>
+    <button type="submit" [disabled]="loading">{{ loading ? 'Procesando…' : 'Comparar nómina' }}</button>
+  </form>
+  @if (error) { <p role="alert" class="error">{{ error }}</p> }
+  @if (resultado; as r) { <section aria-live="polite"><h2>Descargas disponibles</h2><p>Vencen: {{ r.expira_en | date:'medium' }}</p><p><a [href]="url(r.archivos.comparacion.url)">{{ r.archivos.comparacion.nombre }}</a></p><p><a [href]="url(r.archivos.pdf_convertido.url)">{{ r.archivos.pdf_convertido.nombre }}</a></p></section> }
+</section>
