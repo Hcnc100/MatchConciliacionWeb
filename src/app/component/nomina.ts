@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
-import { environment } from '../../environment';
+import { environment } from '../environment';
 
 type Columnas = { clave: string; nombre: string; percepciones: string; deducciones: string; neto: string };
 interface Resultado { expira_en: string; archivos: { comparacion: { nombre: string; url: string }; pdf_convertido: { nombre: string; url: string } } }
@@ -30,3 +30,4 @@ export class NominaComponent {
     } catch (e) { this.error = e instanceof Error ? e.message : 'No fue posible procesar la nómina.'; } finally { this.loading = false; }
   }
 }
+
