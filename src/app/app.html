@@ -1,5 +1,5 @@
 <nav aria-label="Tipo de conciliación" style="display:flex;justify-content:center;gap:1rem;padding:1rem">
-  <button type="button" (click)="pantalla = 'banco'" [attr.aria-pressed]="pantalla === 'banco'">Banco y ventas</button>
-  <button type="button" (click)="pantalla = 'nomina'" [attr.aria-pressed]="pantalla === 'nomina'">Nómina</button>
+  <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" ariaCurrentWhenActive="page">Banco y ventas</a>
+  <a routerLink="/nomina" routerLinkActive="active" ariaCurrentWhenActive="page">Nómina</a>
 </nav>
-@if (pantalla === 'banco') { <app-compare-component /> } @else { <app-nomina /> }
+<router-outlet />
