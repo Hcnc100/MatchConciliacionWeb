@@ -1,17 +1,25 @@
-<section class="nomina">
-  <h1>Conciliación de nómina</h1>
-  <p>Selecciona un PDF con texto y un archivo Excel .xlsx. El PDF debe tener 25 columnas y tres líneas por trabajador.</p>
-  <form (ngSubmit)="enviar()">
-    <label>PDF de nómina <input type="file" accept=".pdf,application/pdf" (change)="seleccionar($event, 'pdf')" required></label>
-    <label>Excel de nómina <input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" (change)="seleccionar($event, 'excel')" required></label>
-    <label>Hoja del Excel <select name="hojaTipo" [(ngModel)]="hojaTipo"><option value="primera">Primera hoja</option><option value="numero">Número de hoja</option><option value="nombre">Nombre de hoja</option></select></label>
-    @if (hojaTipo !== 'primera') { <label>{{ hojaTipo === 'numero' ? 'Número de hoja (desde 1)' : 'Nombre exacto de la hoja' }} <input name="hoja" [(ngModel)]="hoja" [type]="hojaTipo === 'numero' ? 'number' : 'text'" required></label> }
-    <h2>Columnas para comparar</h2>
-    <div class="columnas"><strong>Dato</strong><strong>Excel</strong><strong>PDF</strong>
-      @for (campo of campos; track campo.key) { <span>{{ campo.label }}</span><input [attr.aria-label]="campo.label + ' Excel'" [name]="'excel_' + campo.key" [(ngModel)]="excelColumnas[campo.key]" required><input [attr.aria-label]="campo.label + ' PDF'" [name]="'pdf_' + campo.key" [(ngModel)]="pdfColumnas[campo.key]" required> }
-    </div>
-    <button type="submit" [disabled]="loading">{{ loading ? 'Procesando…' : 'Comparar nómina' }}</button>
-  </form>
-  @if (error) { <p role="alert" class="error">{{ error }}</p> }
-  @if (resultado; as r) { <section aria-live="polite"><h2>Descargas disponibles</h2><p>Vencen: {{ r.expira_en | date:'medium' }}</p><p><a [href]="url(r.archivos.comparacion.url)">{{ r.archivos.comparacion.nombre }}</a></p><p><a [href]="url(r.archivos.pdf_convertido.url)">{{ r.archivos.pdf_convertido.nombre }}</a></p></section> }
-</section>
+<main class="page-shell">
+  <div class="orb orb-one" aria-hidden="true"></div><div class="orb orb-two" aria-hidden="true"></div>
+  <header class="topbar"><a class="brand" href="/" aria-label="Inicio MatchFlow"><span class="brand-mark">M</span><span>Match<span class="brand-accent">Flow</span></span></a><span class="system-status"><i></i>Conciliación de nómina</span></header>
+  <section class="hero"><div class="eyebrow"><span></span> Conciliación inteligente</div><h1>Tu nómina, <em>más clara.</em></h1><p>Compara tu reporte de nómina en PDF con el Excel y descarga los resultados para revisar las diferencias.</p></section>
+  <section class="workspace" aria-labelledby="titulo-nomina">
+    <div class="workspace-header"><div><span class="step-label">Conciliación de nómina</span><h2 id="titulo-nomina">Carga tus archivos</h2></div><span class="format-pill">PDF + XLSX</span></div>
+    <form (ngSubmit)="enviar()">
+      <div class="file-grid">
+        <label class="file-card" [class.has-file]="pdf"><input type="file" accept=".pdf,application/pdf" (change)="seleccionar($event, 'pdf')" required><span class="file-icon" aria-hidden="true">PDF</span><span class="file-copy"><strong>PDF de nómina</strong><span class="file-name">{{ pdf?.name || 'Selecciona el reporte de nómina' }}</span><small>PDF con texto seleccionable</small></span><span class="file-action">{{ pdf ? 'Cambiar' : 'Seleccionar' }}</span></label>
+        <div class="connector" aria-hidden="true"><span>+</span></div>
+        <label class="file-card" [class.has-file]="excel"><input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" (change)="seleccionar($event, 'excel')" required><span class="file-icon sales" aria-hidden="true">XLS</span><span class="file-copy"><strong>Excel de nómina</strong><span class="file-name">{{ excel?.name || 'Selecciona el archivo Excel' }}</span><small>Libro en formato XLSX</small></span><span class="file-action">{{ excel ? 'Cambiar' : 'Seleccionar' }}</span></label>
+      </div>
+      <p class="format-note">El PDF debe contener 25 columnas y tres líneas por trabajador.</p>
+      <div class="settings"><div class="settings-heading"><span class="step-label">Configuración</span><h2>Personaliza la comparación</h2><p>Selecciona la hoja y verifica los nombres de las columnas de cada archivo.</p></div>
+        <div class="sheet-grid"><label>Hoja del Excel<select name="hojaTipo" [(ngModel)]="hojaTipo"><option value="primera">Primera hoja</option><option value="numero">Número de hoja</option><option value="nombre">Nombre de hoja</option></select></label>
+        @if (hojaTipo !== 'primera') { <label>{{ hojaTipo === 'numero' ? 'Número de hoja (desde 1)' : 'Nombre exacto de la hoja' }}<input name="hoja" [(ngModel)]="hoja" [type]="hojaTipo === 'numero' ? 'number' : 'text'" required></label> }</div>
+        <h3>Columnas para comparar</h3><div class="columnas"><strong>Dato</strong><strong>Excel</strong><strong>PDF</strong>
+        @for (campo of campos; track campo.key) { <span>{{ campo.label }}</span><input [attr.aria-label]="campo.label + ' Excel'" [name]="'excel_' + campo.key" [(ngModel)]="excelColumnas[campo.key]" required><input [attr.aria-label]="campo.label + ' PDF'" [name]="'pdf_' + campo.key" [(ngModel)]="pdfColumnas[campo.key]" required> }</div>
+      </div>
+      <div class="options-row"><span class="privacy-note">Los resultados estarán disponibles temporalmente para su descarga.</span><button class="compare-button" type="submit" [disabled]="loading">@if (loading) { <span class="spinner" aria-hidden="true"></span> Procesando } @else { Comparar nómina <span aria-hidden="true">→</span> }</button></div>
+    </form>
+    @if (error) { <section class="error-message" role="alert"><span>!</span><div><strong>No pudimos completar la conciliación</strong><p>{{ error }}</p></div></section> }
+    @if (resultado; as r) { <section class="downloads" aria-live="polite"><div><span class="step-label">Resultado listo</span><h2>Descargas disponibles</h2><p>Vencen: {{ r.expira_en | date:'medium' }}</p></div><div class="download-links"><a [href]="url(r.archivos.comparacion.url)">↓ {{ r.archivos.comparacion.nombre }}</a><a [href]="url(r.archivos.pdf_convertido.url)">↓ {{ r.archivos.pdf_convertido.nombre }}</a></div></section> }
+  </section><footer><span>Los archivos de resultado tienen una vigencia limitada.</span><span>MatchFlow · Conciliador</span></footer>
+</main>

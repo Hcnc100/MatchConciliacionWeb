@@ -1,1 +1,15 @@
-.nomina { max-width: 900px; margin: 2rem auto; padding: 1.5rem; font-family: sans-serif; } form { display: grid; gap: 1rem; } label { display: grid; gap: .4rem; } input, select, button { padding: .6rem; } .columnas { display: grid; grid-template-columns: 1fr 2fr 2fr; gap: .5rem; align-items: center; } .columnas input { min-width: 0; } button { cursor: pointer; } .error { color: #a00000; } @media(max-width: 600px) { .columnas { grid-template-columns: 1fr 1fr; } .columnas span { grid-column: 1 / -1; font-weight: bold; } .columnas strong:first-child { display: none; } }
+.format-note, .privacy-note, .settings-heading p { color: #aaa3a4; font-size: 12px; line-height: 1.6; }
+.format-note { margin: 14px 0 0; }
+.settings { margin-top: 26px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.09); }
+.settings-heading p { margin: 8px 0 20px; }
+.sheet-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px; }
+.sheet-grid label { display: grid; gap: 8px; color: #d6d0d1; font-size: 12px; font-weight: 650; }
+.settings input, .settings select { width: 100%; min-width: 0; height: 43px; padding: 0 12px; color: #eee8e9; background: #111; border: 1px solid #484143; border-radius: 9px; font: inherit; font-size: 13px; }
+.settings input:focus-visible, .settings select:focus-visible, .file-card:focus-within { outline: 2px solid #d64953; outline-offset: 2px; }
+.settings h3 { margin: 24px 0 14px; font-size: 13px; }
+.columnas { display: grid; grid-template-columns: minmax(90px,1fr) 2fr 2fr; gap: 10px; align-items: center; }
+.columnas strong { color: #a7a0a1; font-size: 11px; text-transform: uppercase; letter-spacing: .7px; }
+.columnas span { color: #ded8d9; font-size: 12px; }
+.downloads { margin-top: 24px; padding: 20px; border: 1px solid rgba(63,175,109,.3); border-radius: 14px; background: rgba(22,106,56,.12); }
+.downloads p { color: #a9c6b2; font-size: 12px; }.download-links { display: flex; flex-wrap: wrap; gap: 10px; }.download-links a { padding: 11px 14px; border: 1px solid #47745a; border-radius: 9px; color: #b5efc9; text-decoration: none; font-size: 12px; overflow-wrap: anywhere; }.download-links a:hover { background: rgba(63,175,109,.18); }
+@media(max-width: 720px) { .sheet-grid { grid-template-columns: 1fr; }.columnas { grid-template-columns: repeat(2,minmax(0,1fr)); }.columnas strong:first-child { display:none; }.columnas span { grid-column: 1 / -1; margin-top: 8px; font-weight: 700; } }

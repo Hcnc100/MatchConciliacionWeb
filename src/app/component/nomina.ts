@@ -6,7 +6,7 @@ import { environment } from '../environment';
 type Columnas = { clave: string; nombre: string; percepciones: string; deducciones: string; neto: string };
 interface Resultado { expira_en: string; archivos: { comparacion: { nombre: string; url: string }; pdf_convertido: { nombre: string; url: string } } }
 
-@Component({ selector: 'app-nomina', imports: [FormsModule, DatePipe], templateUrl: './nomina.html', styleUrl: './nomina.css' })
+@Component({ selector: 'app-nomina', imports: [FormsModule, DatePipe], templateUrl: './nomina.html', styleUrls: ['./compare-component/compare-component.css', './nomina.css'] })
 export class NominaComponent {
   pdf?: File; excel?: File; hojaTipo = 'primera'; hoja = ''; loading = false; error = ''; resultado?: Resultado;
   excelColumnas: Columnas = { clave: 'Clave', nombre: 'Nombre completo', percepciones: 'Total de percepciones', deducciones: 'Total de deducciones', neto: 'Neto final a pagar' };
@@ -30,4 +30,5 @@ export class NominaComponent {
     } catch (e) { this.error = e instanceof Error ? e.message : 'No fue posible procesar la nómina.'; } finally { this.loading = false; }
   }
 }
+
 
